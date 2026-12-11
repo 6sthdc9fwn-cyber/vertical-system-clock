@@ -17,6 +17,7 @@
         "ui_vsc_language_auto": "Automatica",
         "ui_vsc_language_it": "Italiano",
         "ui_vsc_language_en": "English",
+        "ui_vsc_language_pt-br": "Português (Brasil)",
         "ui_vsc_editmode": "<b>Modalità modifica</b> (sposta e ridimensiona i widget)",
         "ui_vsc_snapgrid": "&nbsp;&nbsp;Griglia magnetica",
         "ui_vsc_gridsize": "&nbsp;&nbsp;Passo griglia (px)",
@@ -66,6 +67,12 @@
         "ui_vsc_showmusic": "<b>Musica</b> (Spotify e altri)",
         "ui_vsc_musichideidle": "&nbsp;&nbsp;Nascondi quando non suona niente",
         "ui_vsc_musiccolors": "&nbsp;&nbsp;Colori dalla copertina",
+        "ui_vsc_musiccontrols": "&nbsp;&nbsp;Controlli di riproduzione",
+        "ui_vsc_mediapairing": "&nbsp;&nbsp;Codice di abbinamento helper multimediale",
+        "ui_vsc_showlyrics": "&nbsp;&nbsp;Mostra testo",
+        "ui_vsc_lyricsoffset": "&nbsp;&nbsp;&nbsp;&nbsp;Sincronizzazione (ms · + prima / − dopo)",
+        "ui_vsc_lyricsbefore": "&nbsp;&nbsp;&nbsp;&nbsp;Versi precedenti",
+        "ui_vsc_lyricsafter": "&nbsp;&nbsp;&nbsp;&nbsp;Versi successivi",
         "ui_vsc_showcpu": "<b>Prestazioni</b>: CPU",
         "ui_vsc_showram": "<b>Prestazioni</b>: RAM",
         "ui_vsc_showgpu": "<b>Prestazioni</b>: GPU",
@@ -76,11 +83,19 @@
         "ui_vsc_showcores": "&nbsp;&nbsp;Carico per core",
         "ui_vsc_showfans": "&nbsp;&nbsp;Ventole",
         "ui_vsc_fansactive": "&nbsp;&nbsp;&nbsp;&nbsp;Solo ventole che girano",
+        "ui_vsc_renamefans": "&nbsp;&nbsp;&nbsp;&nbsp;Personalizza nomi delle ventole",
+        "ui_vsc_fangpuname": "&nbsp;&nbsp;&nbsp;&nbsp;Nome ventola GPU",
+        "ui_vsc_fancpuname": "&nbsp;&nbsp;&nbsp;&nbsp;Nome ventola CPU",
+        "ui_vsc_fansys1name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome ventola di sistema #1",
+        "ui_vsc_fansys2name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome ventola di sistema #2",
+        "ui_vsc_fansys3name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome ventola di sistema #3",
+        "ui_vsc_fanothernames": "&nbsp;&nbsp;&nbsp;&nbsp;Altre ventole (Originale=Nuovo, separati da ;)",
         "ui_vsc_showdisks": "<b>Dischi</b>",
         "ui_vsc_showdiskio": "&nbsp;&nbsp;Velocità lettura / scrittura",
         "ui_vsc_showdisktemp": "&nbsp;&nbsp;Temperatura dischi",
         "ui_vsc_shownetwork": "<b>Rete</b>",
-        "ui_vsc_showping": "&nbsp;&nbsp;Ping",
+        "ui_vsc_showping": "&nbsp;&nbsp;Latenza",
+        "ui_vsc_pinghost": "&nbsp;&nbsp;&nbsp;&nbsp;Destinazione ping (vuoto = Cloudflare)",
         "ui_vsc_showtop": "<b>Programmi più pesanti</b>",
         "ui_vsc_toptype": "&nbsp;&nbsp;Mostra",
         "ui_vsc_toptype_both": "CPU e RAM",
@@ -102,6 +117,7 @@
         "ui_vsc_language_auto": "Automatic",
         "ui_vsc_language_it": "Italiano",
         "ui_vsc_language_en": "English",
+        "ui_vsc_language_pt-br": "Português (Brasil)",
         "ui_vsc_editmode": "<b>Edit mode</b> (move and resize widgets)",
         "ui_vsc_snapgrid": "&nbsp;&nbsp;Snap to grid",
         "ui_vsc_gridsize": "&nbsp;&nbsp;Grid size (px)",
@@ -151,6 +167,12 @@
         "ui_vsc_showmusic": "<b>Music</b> (Spotify and others)",
         "ui_vsc_musichideidle": "&nbsp;&nbsp;Hide when nothing is playing",
         "ui_vsc_musiccolors": "&nbsp;&nbsp;Colors from album art",
+        "ui_vsc_musiccontrols": "&nbsp;&nbsp;Playback controls",
+        "ui_vsc_mediapairing": "&nbsp;&nbsp;Media helper pairing code",
+        "ui_vsc_showlyrics": "&nbsp;&nbsp;Show lyrics",
+        "ui_vsc_lyricsoffset": "&nbsp;&nbsp;&nbsp;&nbsp;Lyrics timing (ms · + earlier / − later)",
+        "ui_vsc_lyricsbefore": "&nbsp;&nbsp;&nbsp;&nbsp;Previous lyric lines",
+        "ui_vsc_lyricsafter": "&nbsp;&nbsp;&nbsp;&nbsp;Following lyric lines",
         "ui_vsc_showcpu": "<b>Performance</b>: CPU",
         "ui_vsc_showram": "<b>Performance</b>: RAM",
         "ui_vsc_showgpu": "<b>Performance</b>: GPU",
@@ -161,11 +183,19 @@
         "ui_vsc_showcores": "&nbsp;&nbsp;Per-core load",
         "ui_vsc_showfans": "&nbsp;&nbsp;Fans",
         "ui_vsc_fansactive": "&nbsp;&nbsp;&nbsp;&nbsp;Only spinning fans",
+        "ui_vsc_renamefans": "&nbsp;&nbsp;&nbsp;&nbsp;Customize fan names",
+        "ui_vsc_fangpuname": "&nbsp;&nbsp;&nbsp;&nbsp;GPU fan name",
+        "ui_vsc_fancpuname": "&nbsp;&nbsp;&nbsp;&nbsp;CPU fan name",
+        "ui_vsc_fansys1name": "&nbsp;&nbsp;&nbsp;&nbsp;System fan #1 name",
+        "ui_vsc_fansys2name": "&nbsp;&nbsp;&nbsp;&nbsp;System fan #2 name",
+        "ui_vsc_fansys3name": "&nbsp;&nbsp;&nbsp;&nbsp;System fan #3 name",
+        "ui_vsc_fanothernames": "&nbsp;&nbsp;&nbsp;&nbsp;Other fans (Original=New, separated by ;)",
         "ui_vsc_showdisks": "<b>Drives</b>",
         "ui_vsc_showdiskio": "&nbsp;&nbsp;Read / write speed",
         "ui_vsc_showdisktemp": "&nbsp;&nbsp;Drive temperature",
         "ui_vsc_shownetwork": "<b>Network</b>",
-        "ui_vsc_showping": "&nbsp;&nbsp;Ping",
+        "ui_vsc_showping": "&nbsp;&nbsp;Latency",
+        "ui_vsc_pinghost": "&nbsp;&nbsp;&nbsp;&nbsp;Ping destination (empty = Cloudflare)",
         "ui_vsc_showtop": "<b>Top processes</b>",
         "ui_vsc_toptype": "&nbsp;&nbsp;Show",
         "ui_vsc_toptype_both": "CPU and RAM",
@@ -181,6 +211,106 @@
         "ui_vsc_showuptime": "&nbsp;&nbsp;Uptime",
         "ui_vsc_showaudio": "<b>Audio bars</b>",
         "ui_vsc_showwarning": "Helper not running notice"
+      },
+      "pt-br": {
+        "ui_vsc_accentcolor": "Cor principal",
+        "ui_vsc_accentcolor2": "Cor secundária",
+        "ui_vsc_analognumbers": "&nbsp;&nbsp;Números no mostrador analógico",
+        "ui_vsc_autofit": "&nbsp;&nbsp;Ajustar automaticamente à tela",
+        "ui_vsc_backgrounddim": "&nbsp;&nbsp;Escurecer fundo (%)",
+        "ui_vsc_backgroundimage": "Ou use sua própria imagem",
+        "ui_vsc_cardopacity": "Opacidade dos cartões (%)",
+        "ui_vsc_clockstyle": "&nbsp;&nbsp;Estilo",
+        "ui_vsc_clockstyle_analog": "Analógico",
+        "ui_vsc_clockstyle_both": "Ambos",
+        "ui_vsc_clockstyle_digital": "Digital",
+        "ui_vsc_customname": "&nbsp;&nbsp;Nome (vazio = conta do Windows)",
+        "ui_vsc_editmode": "<b>Modo de edição</b> (mover e redimensionar widgets)",
+        "ui_vsc_fancpuname": "&nbsp;&nbsp;&nbsp;&nbsp;Nome da ventoinha da CPU",
+        "ui_vsc_fangpuname": "&nbsp;&nbsp;&nbsp;&nbsp;Nome da ventoinha da GPU",
+        "ui_vsc_fanothernames": "&nbsp;&nbsp;&nbsp;&nbsp;Outras ventoinhas (Original=Novo, separados por ;)",
+        "ui_vsc_fansactive": "&nbsp;&nbsp;&nbsp;&nbsp;Só ventoinhas em rotação",
+        "ui_vsc_fansys1name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome da ventoinha do sistema #1",
+        "ui_vsc_fansys2name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome da ventoinha do sistema #2",
+        "ui_vsc_fansys3name": "&nbsp;&nbsp;&nbsp;&nbsp;Nome da ventoinha do sistema #3",
+        "ui_vsc_font": "Fonte",
+        "ui_vsc_font_bahn": "Bahnschrift (quadrada)",
+        "ui_vsc_font_cascadia": "Cascadia Code (técnica)",
+        "ui_vsc_font_consolas": "Consolas (monoespaçada)",
+        "ui_vsc_font_georgia": "Georgia (elegante)",
+        "ui_vsc_font_segoe": "Segoe UI (moderna)",
+        "ui_vsc_gridsize": "&nbsp;&nbsp;Tamanho da grade (px)",
+        "ui_vsc_language": "<b>Idioma</b>",
+        "ui_vsc_language_auto": "Automático",
+        "ui_vsc_language_en": "English",
+        "ui_vsc_language_it": "Italiano",
+        "ui_vsc_language_pt-br": "Português (Brasil)",
+        "ui_vsc_lyricsafter": "&nbsp;&nbsp;&nbsp;&nbsp;Próximos versos",
+        "ui_vsc_lyricsbefore": "&nbsp;&nbsp;&nbsp;&nbsp;Versos anteriores",
+        "ui_vsc_lyricsoffset": "&nbsp;&nbsp;&nbsp;&nbsp;Sincronização da letra (ms · + adianta / − atrasa)",
+        "ui_vsc_mediapairing": "&nbsp;&nbsp;Código de pareamento do auxiliar de mídia",
+        "ui_vsc_musiccolors": "&nbsp;&nbsp;Cores da capa do álbum",
+        "ui_vsc_musiccontrols": "&nbsp;&nbsp;Controles de reprodução",
+        "ui_vsc_musichideidle": "&nbsp;&nbsp;Ocultar quando nada estiver tocando",
+        "ui_vsc_nightdim": "Escurecer à noite",
+        "ui_vsc_nightfrom": "&nbsp;&nbsp;A partir das",
+        "ui_vsc_nightlevel": "&nbsp;&nbsp;Intensidade (%)",
+        "ui_vsc_nightto": "&nbsp;&nbsp;Até as",
+        "ui_vsc_pinghost": "&nbsp;&nbsp;&nbsp;&nbsp;Destino do ping (vazio = Cloudflare)",
+        "ui_vsc_renamefans": "&nbsp;&nbsp;&nbsp;&nbsp;Personalizar nomes das ventoinhas",
+        "ui_vsc_showaudio": "<b>Barras de áudio</b>",
+        "ui_vsc_showclock": "<b>Relógio</b>",
+        "ui_vsc_showcores": "&nbsp;&nbsp;Uso por núcleo",
+        "ui_vsc_showcpu": "<b>Desempenho</b> · CPU",
+        "ui_vsc_showcpuname": "&nbsp;&nbsp;Processador",
+        "ui_vsc_showdate": "<b>Data</b>",
+        "ui_vsc_showdayofyear": "Dia do ano",
+        "ui_vsc_showdiskio": "&nbsp;&nbsp;Velocidade de leitura e gravação",
+        "ui_vsc_showdisks": "<b>Unidades</b>",
+        "ui_vsc_showdisktemp": "&nbsp;&nbsp;Temperatura das unidades",
+        "ui_vsc_showfans": "&nbsp;&nbsp;Ventoinhas",
+        "ui_vsc_showforecast": "&nbsp;&nbsp;Previsão",
+        "ui_vsc_showfreq": "&nbsp;&nbsp;Frequências e potência",
+        "ui_vsc_showgpu": "<b>Desempenho</b> · GPU",
+        "ui_vsc_showgpuname": "&nbsp;&nbsp;Placa de vídeo",
+        "ui_vsc_showgreeting": "<b>Saudação</b>",
+        "ui_vsc_showhost": "&nbsp;&nbsp;Nome do computador",
+        "ui_vsc_showlyrics": "&nbsp;&nbsp;Mostrar letras",
+        "ui_vsc_showmusic": "<b>Música</b> (Spotify e outros)",
+        "ui_vsc_showname": "&nbsp;&nbsp;Com seu nome",
+        "ui_vsc_shownetwork": "<b>Rede</b>",
+        "ui_vsc_showos": "&nbsp;&nbsp;Sistema operacional",
+        "ui_vsc_showping": "&nbsp;&nbsp;Latência",
+        "ui_vsc_showram": "<b>Desempenho</b> · RAM",
+        "ui_vsc_showres": "&nbsp;&nbsp;Resolução",
+        "ui_vsc_showseconds": "&nbsp;&nbsp;Mostrar segundos",
+        "ui_vsc_showsensors": "<b>Sensores</b> (LibreHardwareMonitor)",
+        "ui_vsc_showsky": "Fundo da Via Láctea",
+        "ui_vsc_showsun": "&nbsp;&nbsp;Nascer e pôr do sol",
+        "ui_vsc_showsysinfo": "<b>Sistema</b>",
+        "ui_vsc_showtemps": "&nbsp;&nbsp;Temperaturas",
+        "ui_vsc_showtop": "<b>Processos com maior consumo</b>",
+        "ui_vsc_showuptime": "&nbsp;&nbsp;Tempo ligado",
+        "ui_vsc_showvram": "&nbsp;&nbsp;Memória de vídeo",
+        "ui_vsc_showwarning": "Aviso de auxiliar desconectado",
+        "ui_vsc_showweather": "<b>Clima</b>",
+        "ui_vsc_showweek": "Número da semana",
+        "ui_vsc_showyear": "&nbsp;&nbsp;Com o ano",
+        "ui_vsc_snapgrid": "&nbsp;&nbsp;Ajustar à grade",
+        "ui_vsc_theme": "<b>Tema</b>",
+        "ui_vsc_theme_amoled": "AMOLED (preto puro)",
+        "ui_vsc_theme_dark": "Escuro",
+        "ui_vsc_theme_glass": "Vidro",
+        "ui_vsc_theme_light": "Claro",
+        "ui_vsc_theme_neon": "Neon",
+        "ui_vsc_topcount": "&nbsp;&nbsp;Quantidade",
+        "ui_vsc_toptype": "&nbsp;&nbsp;Exibir",
+        "ui_vsc_toptype_both": "CPU e RAM",
+        "ui_vsc_toptype_cpu": "Só CPU",
+        "ui_vsc_toptype_ram": "Só RAM",
+        "ui_vsc_uiscale": "Tamanho da interface (%)",
+        "ui_vsc_use24h": "&nbsp;&nbsp;Formato de 24 horas",
+        "ui_vsc_weathercity": "&nbsp;&nbsp;Cidade"
       }
     },
     "properties": {
@@ -201,6 +331,10 @@
           {
             "label": "ui_vsc_language_en",
             "value": "en"
+          },
+          {
+            "label": "ui_vsc_language_pt-br",
+            "value": "pt-br"
           }
         ]
       },
@@ -515,113 +649,219 @@
         "value": false,
         "condition": "showmusic.value == true"
       },
-      "showcpu": {
+      "musiccontrols": {
         "order": 37,
+        "text": "ui_vsc_musiccontrols",
+        "type": "bool",
+        "value": false,
+        "condition": "showmusic.value == true"
+      },
+      "mediapairing": {
+        "order": 38,
+        "text": "ui_vsc_mediapairing",
+        "type": "textinput",
+        "value": ""
+      },
+      "showlyrics": {
+        "order": 39,
+        "text": "ui_vsc_showlyrics",
+        "type": "bool",
+        "value": false,
+        "condition": "showmusic.value == true"
+      },
+      "lyricsoffset": {
+        "order": 40,
+        "text": "ui_vsc_lyricsoffset",
+        "type": "slider",
+        "value": 1000,
+        "min": -5000,
+        "max": 5000,
+        "step": 100,
+        "condition": "showmusic.value == true && showlyrics.value == true"
+      },
+      "lyricsbefore": {
+        "order": 41,
+        "text": "ui_vsc_lyricsbefore",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "condition": "showmusic.value == true && showlyrics.value == true"
+      },
+      "lyricsafter": {
+        "order": 42,
+        "text": "ui_vsc_lyricsafter",
+        "type": "slider",
+        "value": 1,
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "condition": "showmusic.value == true && showlyrics.value == true"
+      },
+      "showcpu": {
+        "order": 43,
         "text": "ui_vsc_showcpu",
         "type": "bool",
         "value": true
       },
       "showram": {
-        "order": 38,
+        "order": 44,
         "text": "ui_vsc_showram",
         "type": "bool",
         "value": true
       },
       "showgpu": {
-        "order": 39,
+        "order": 45,
         "text": "ui_vsc_showgpu",
         "type": "bool",
         "value": true
       },
       "showsensors": {
-        "order": 40,
+        "order": 46,
         "text": "ui_vsc_showsensors",
         "type": "bool",
         "value": true
       },
       "showtemps": {
-        "order": 41,
+        "order": 47,
         "text": "ui_vsc_showtemps",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true"
       },
       "showfreq": {
-        "order": 42,
+        "order": 48,
         "text": "ui_vsc_showfreq",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true"
       },
       "showvram": {
-        "order": 43,
+        "order": 49,
         "text": "ui_vsc_showvram",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true"
       },
       "showcores": {
-        "order": 44,
+        "order": 50,
         "text": "ui_vsc_showcores",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true"
       },
       "showfans": {
-        "order": 45,
+        "order": 51,
         "text": "ui_vsc_showfans",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true"
       },
       "fansactive": {
-        "order": 46,
+        "order": 52,
         "text": "ui_vsc_fansactive",
         "type": "bool",
         "value": true,
         "condition": "showsensors.value == true && showfans.value == true"
       },
+      "renamefans": {
+        "order": 53,
+        "text": "ui_vsc_renamefans",
+        "type": "bool",
+        "value": false,
+        "condition": "showsensors.value == true && showfans.value == true"
+      },
+      "fangpuname": {
+        "order": 54,
+        "text": "ui_vsc_fangpuname",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
+      "fancpuname": {
+        "order": 55,
+        "text": "ui_vsc_fancpuname",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
+      "fansys1name": {
+        "order": 56,
+        "text": "ui_vsc_fansys1name",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
+      "fansys2name": {
+        "order": 57,
+        "text": "ui_vsc_fansys2name",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
+      "fansys3name": {
+        "order": 58,
+        "text": "ui_vsc_fansys3name",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
+      "fanothernames": {
+        "order": 59,
+        "text": "ui_vsc_fanothernames",
+        "type": "textinput",
+        "value": "",
+        "condition": "showsensors.value == true && showfans.value == true && renamefans.value == true"
+      },
       "showdisks": {
-        "order": 47,
+        "order": 60,
         "text": "ui_vsc_showdisks",
         "type": "bool",
         "value": true
       },
       "showdiskio": {
-        "order": 48,
+        "order": 61,
         "text": "ui_vsc_showdiskio",
         "type": "bool",
         "value": true,
         "condition": "showdisks.value == true"
       },
       "showdisktemp": {
-        "order": 49,
+        "order": 62,
         "text": "ui_vsc_showdisktemp",
         "type": "bool",
         "value": true,
         "condition": "showdisks.value == true"
       },
       "shownetwork": {
-        "order": 50,
+        "order": 63,
         "text": "ui_vsc_shownetwork",
         "type": "bool",
         "value": true
       },
       "showping": {
-        "order": 51,
+        "order": 64,
         "text": "ui_vsc_showping",
         "type": "bool",
         "value": true,
         "condition": "shownetwork.value == true"
       },
+      "pinghost": {
+        "order": 65,
+        "text": "ui_vsc_pinghost",
+        "type": "textinput",
+        "value": "",
+        "condition": "shownetwork.value == true && showping.value == true"
+      },
       "showtop": {
-        "order": 52,
+        "order": 66,
         "text": "ui_vsc_showtop",
         "type": "bool",
         "value": true
       },
       "toptype": {
-        "order": 53,
+        "order": 67,
         "text": "ui_vsc_toptype",
         "type": "combo",
         "value": "both",
@@ -642,7 +882,7 @@
         "condition": "showtop.value == true"
       },
       "topcount": {
-        "order": 54,
+        "order": 68,
         "text": "ui_vsc_topcount",
         "type": "slider",
         "value": 5,
@@ -652,61 +892,61 @@
         "condition": "showtop.value == true"
       },
       "showsysinfo": {
-        "order": 55,
+        "order": 69,
         "text": "ui_vsc_showsysinfo",
         "type": "bool",
         "value": true
       },
       "showhost": {
-        "order": 56,
+        "order": 70,
         "text": "ui_vsc_showhost",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showos": {
-        "order": 57,
+        "order": 71,
         "text": "ui_vsc_showos",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showcpuname": {
-        "order": 58,
+        "order": 72,
         "text": "ui_vsc_showcpuname",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showgpuname": {
-        "order": 59,
+        "order": 73,
         "text": "ui_vsc_showgpuname",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showres": {
-        "order": 60,
+        "order": 74,
         "text": "ui_vsc_showres",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showuptime": {
-        "order": 61,
+        "order": 75,
         "text": "ui_vsc_showuptime",
         "type": "bool",
         "value": true,
         "condition": "showsysinfo.value == true"
       },
       "showaudio": {
-        "order": 62,
+        "order": 76,
         "text": "ui_vsc_showaudio",
         "type": "bool",
         "value": true
       },
       "showwarning": {
-        "order": 63,
+        "order": 77,
         "text": "ui_vsc_showwarning",
         "type": "bool",
         "value": true
