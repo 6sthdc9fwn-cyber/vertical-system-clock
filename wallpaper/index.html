@@ -280,6 +280,7 @@
   #editbar button.primary { color: #000; background: var(--accent); border-color: transparent; }
   #sz-val { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
 </style>
+<link rel="stylesheet" href="media.css">
 </head>
 <body>
 <div id="bg"></div><div id="dim"></div><div id="glow"></div><div id="grid"></div>
@@ -319,7 +320,13 @@
     </section>
 
     <section class="card" id="c-music" data-drag="music" data-i18n-label="w_music">
-      <h2 id="mu-head" data-i18n="now_playing"></h2>
+      <div class="mu-heading">
+        <h2 id="mu-head" data-i18n="now_playing"></h2>
+        <button class="mu-btn off" type="button" id="mu-open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg>
+        </button>
+      </div>
+      <div class="mu-body">
       <div class="mu">
         <div class="mu-cover" id="mu-cover">♪</div>
         <div class="mu-info">
@@ -328,8 +335,24 @@
           <div class="mu-album" id="mu-album"></div>
         </div>
       </div>
-      <div class="meter mu-bar"><i id="mu-prog" style="width:0"></i></div>
+      <div class="mu-seek" id="mu-seek">
+        <div class="meter mu-bar"><i id="mu-prog" style="width:0"></i></div>
+        <input id="mu-position" type="range" min="0" max="1" step="0.1" value="0" disabled>
+      </div>
       <div class="mu-time"><span id="mu-pos">0:00</span><span id="mu-state"></span><span id="mu-dur">0:00</span></div>
+      <div id="mu-controls" class="mu-controls" role="group">
+        <button class="mu-btn" type="button" id="mu-previous" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-13-9 6 9 6z"/></svg>
+        </button>
+        <button class="mu-btn mu-primary" type="button" id="mu-toggle" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="mu-toggle-icon" d="m9 5 11 7-11 7z"/></svg>
+        </button>
+        <button class="mu-btn" type="button" id="mu-next" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l9 6-9 6z"/></svg>
+        </button>
+      </div>
+      <div class="media-feedback off" id="mu-feedback" role="status"></div>
+      </div>
     </section>
   </div>
 
@@ -360,11 +383,11 @@
     <section class="card live" id="c-net" data-drag="net" data-i18n-label="network">
       <h2 data-i18n="network"></h2>
       <div class="net-row">
-        <div class="dn"><span>↓ Download</span><b id="down">–</b></div>
-        <div class="upc" style="text-align:right"><span>↑ Upload</span><b id="up">–</b></div>
+        <div class="dn"><span data-i18n="download"></span><b id="down">–</b></div>
+        <div class="upc" style="text-align:right"><span data-i18n="upload"></span><b id="up">–</b></div>
       </div>
-      <div class="ping" id="ping-row"><div>Ping <span id="ping-host"></span></div><b id="ping">–</b></div>
-      <canvas id="spark"></canvas>
+      <div class="ping" id="ping-row"><div id="ping-host"><span data-i18n="latency"></span></div><b id="ping">–</b></div>
+      <div class="net-graph"><canvas id="spark"></canvas></div>
     </section>
   </div>
 
@@ -374,6 +397,27 @@
       <div class="top-cols">
         <div id="top-cpu-col"><h3>CPU</h3><ol id="top-cpu"></ol></div>
         <div id="top-ram-col"><h3>RAM</h3><ol id="top-ram"></ol></div>
+      </div>
+    </section>
+    <section class="card" id="c-lyrics" data-drag="lyrics" data-i18n-label="lyrics">
+      <div class="lyrics-heading">
+        <h2 data-i18n="lyrics"></h2>
+        <span id="lyrics-offset" class="lyrics-offset"></span>
+      </div>
+      <div class="lyrics-viewport off" id="lyrics-viewport">
+        <div class="lyrics-track" id="lyrics-track"></div>
+      </div>
+      <div class="lyrics-status" id="lyrics-lines">
+        <div id="lyrics-before"></div>
+        <div id="lyrics-current"></div>
+        <div id="lyrics-after"></div>
+      </div>
+      <div class="lyrics-plain off" id="lyrics-plain">
+        <div id="lyrics-text"></div>
+        <div class="lyrics-navigation">
+          <button class="mu-btn" type="button" id="lyrics-up">↑</button>
+          <button class="mu-btn" type="button" id="lyrics-down">↓</button>
+        </div>
       </div>
     </section>
     <section class="card" id="c-sys" data-drag="sys" data-i18n-label="system">
@@ -402,6 +446,7 @@
   <button id="resetall" class="primary" data-i18n="reset_all"></button>
 </div>
 
+<script src="pt-br.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 // ?demo: dati finti al posto di helper, meteo e musica (per l'anteprima del Workshop)
@@ -456,10 +501,14 @@ const I18N = {
     feels: 'Feels like', humidity: 'Humidity', minmax: 'Min / Max', wind: 'Wind', sunrise: 'Sunrise', sunset: 'Sunset'
   }
 };
-let LANG = /^it/i.test(navigator.language || '') ? 'it' : 'en';
+Object.assign(I18N.en, MEDIA_EN);
+Object.assign(I18N.it, MEDIA_IT);
+I18N['pt-br'] = PT_BR;
+const autoLanguage = () => (/^pt/i.test(navigator.language) ? 'pt-br' : /^it/i.test(navigator.language) ? 'it' : 'en');
+let LANG = autoLanguage();
 const t = (k, ...args) => String(I18N[LANG][k] ?? I18N.en[k] ?? k).replace(/\{(\d)\}/g, (_, i) => args[i]);
 function applyI18n() {
-  document.documentElement.lang = LANG;
+  document.documentElement.lang = t('locale');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-label]').forEach(el => { el.dataset.label = t(el.dataset.i18nLabel); });
 }
@@ -469,8 +518,11 @@ const S = {
   showName: true, customName: '', winName: '',
   clock: true, clockStyle: 'digital', analogNumbers: true,
   sensors: true, fansActive: true, diskIO: true, diskTemp: true,
+  renameFans: false, fanLabels: {},
   topType: 'both', topCount: 5,
   weatherCity: '', musicHideIdle: false, musicColors: false, bgImage: '', sky: true,
+  musicControls: false, mediaPairing: '', showLyrics: false, lyricsOffset: 1000, lyricsBefore: 1, lyricsAfter: 1,
+  pingHost: '',
   night: false, nightFrom: 23, nightTo: 7, nightLevel: 50,
   accent: '0.35 0.82 1', accent2: '0.69 0.49 1'
 };
@@ -484,7 +536,7 @@ const root = document.documentElement.style;
 function bytes(b, dec = 1) {
   const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0;
   while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
-  return `${b.toFixed(i < 2 ? 0 : dec)} ${u[i]}`;
+  return `${displayNumber(b, i < 2 ? 0 : dec)} ${u[i]}`;
 }
 const rate = b => bytes(b) + '/s';
 function uptime(s) {
@@ -493,7 +545,8 @@ function uptime(s) {
 }
 const mmss = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
 const tempColor = t => t >= 80 ? 'var(--hot)' : t >= 65 ? 'var(--warm)' : 'var(--text)';
-const num = (v, d = 0) => v == null || isNaN(v) ? '–' : Number(v).toFixed(d);
+const displayNumber = (v, d) => Number(v).toFixed(d).replace('.', LANG === 'pt-br' ? ',' : '.');
+const num = (v, d = 0) => v == null || isNaN(v) ? '–' : displayNumber(v, d);
 
 /* ---------- Orologio ---------- */
 function weekNumber(d) {
@@ -509,8 +562,8 @@ function tickGreeting() {
   $('greet').textContent = name ? `${greeting}, ${name}` : greeting;
 }
 function tickDate(d) {
-  $('date').textContent = cap(d.toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long' }))
-    + (S.year ? ' ' + d.getFullYear() : '');
+  const date = cap(d.toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long' }));
+  $('date').textContent = date + (S.year ? (LANG === 'pt-br' ? ' de ' : ' ') + d.getFullYear() : '');
   const doy = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 864e5) + 1;
   const sub = [];
   if (S.week) sub.push(`${t('week')} ${weekNumber(d)}`);
@@ -635,10 +688,7 @@ function apply(d) {
   hist.down.push(d.down || 0); hist.down.shift();
   hist.up.push(d.up || 0); hist.up.shift();
   drawSpark();
-  const p = d.ping;
-  $('ping').textContent = p == null ? t('unreachable') : `${p} ms`;
-  $('ping').style.color = p == null ? 'var(--hot)' : p < 40 ? 'var(--accent)' : p < 100 ? 'var(--warm)' : 'var(--hot)';
-  $('ping-host').textContent = d.pingHost ? `(${d.pingHost})` : '';
+  renderNetworkPing(d);
 
   renderTop();
 
@@ -653,7 +703,35 @@ function apply(d) {
 const FAN_SVG = '<svg viewBox="0 0 24 24"><path d="M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm.5-9C17 2 17.1 5.6 14.8 6.7c-1 .5-1.4 1.4-1.6 2.3.5.2.9.5 1.2.9 3.7-2 7.6-1.2 7.6 2.6 0 4.5-3.6 4.6-4.7 2.3-.5-1-1.4-1.4-2.3-1.6-.2.5-.5.9-.9 1.2 2 3.7 1.2 7.6-2.6 7.6-4.5 0-4.6-3.6-2.3-4.7 1-.5 1.4-1.4 1.6-2.3-.5-.2-.9-.5-1.2-.9-3.7 2-7.6 1.2-7.6-2.6 0-4.5 3.6-4.6 4.7-2.3.5 1 1.4 1.4 2.3 1.6.2-.5.5-.9.9-1.2C7.8 5.9 8.6 2 12.5 2z"/></svg>';
 
 // l'helper invia il numero della ventola della scheda madre ("2"), la GPU è segnalata a parte
-const fanName = f => f.gpu ? 'GPU' : /^\d+$/.test(String(f.n)) ? `${t('fan')} ${f.n}` : String(f.n);
+const fanKey = name => String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+function fanName(f) {
+  const original = f.gpu ? 'GPU' : /^\d+$/.test(String(f.n)) ? `${t('fan')} ${f.n}` : String(f.n || '');
+  if (!S.renameFans) return original;
+  const raw = fanKey(f.n);
+  const specific = S.fanLabels.other?.get(raw) || S.fanLabels.other?.get(fanKey(original));
+  if (specific) return specific;
+  if (f.gpu) return S.fanLabels.gpu || original;
+  if (/^cpu\s*fan(?:\s*#?1)?$/.test(raw)) return S.fanLabels.cpu || original;
+  const system = /^(?:system\s*fan|sys\s*fan)\s*#?\s*([123])$/.exec(raw);
+  return system ? S.fanLabels[`sys${system[1]}`] || original : original;
+}
+
+function setFanLabels(properties) {
+  const fields = { fangpuname: 'gpu', fancpuname: 'cpu', fansys1name: 'sys1', fansys2name: 'sys2', fansys3name: 'sys3' };
+  for (const [property, key] of Object.entries(fields)) {
+    if (properties[property]) S.fanLabels[key] = String(properties[property].value || '').trim();
+  }
+  if (properties.fanothernames) {
+    S.fanLabels.other = new Map();
+    for (const entry of String(properties.fanothernames.value || '').split(/[;\n]/)) {
+      const separator = entry.indexOf('=');
+      if (separator < 1) continue;
+      const name = fanKey(entry.slice(0, separator));
+      const label = entry.slice(separator + 1).trim();
+      if (name && label) S.fanLabels.other.set(name, label);
+    }
+  }
+}
 
 function renderSensors(hw) {
   $('c-sensors').classList.toggle('nohw', !hw);
@@ -674,7 +752,7 @@ function renderSensors(hw) {
   $('s-freq').innerHTML = freq.map(([l, v, u]) => `<div class="tile"><b>${v}<small>${u}</small></b><span>${l}</span></div>`).join('');
 
   if (hw.vramTot) {
-    $('vram-txt').textContent = `${(hw.vramUsed / 1024).toFixed(1)} / ${(hw.vramTot / 1024).toFixed(1)} GB`;
+    $('vram-txt').textContent = `${displayNumber(hw.vramUsed / 1024, 1)} / ${displayNumber(hw.vramTot / 1024, 1)} GB`;
     $('vram-bar').style.width = (hw.vramUsed / hw.vramTot * 100).toFixed(1) + '%';
   }
 
@@ -714,7 +792,7 @@ function renderTop() {
     return arr.map(x => `<li><div class="top-line"><b>${esc(x.n)}</b><span>${fmt(x.v)}</span></div>
       <div class="meter"><i style="width:${(x.v / max * 100).toFixed(1)}%"></i></div></li>`).join('');
   };
-  $('top-cpu').innerHTML = list(last.topCpu, v => v.toFixed(1) + '%');
+  $('top-cpu').innerHTML = list(last.topCpu, v => displayNumber(v, 1) + '%');
   $('top-ram').innerHTML = list(last.topRam, v => bytes(v));
 }
 
@@ -759,7 +837,7 @@ const WMO = {
 };
 const wmo = (code, day = 1) => {
   const w = WMO[code] || ['–', '–', '🌡️'];
-  return { text: LANG === 'it' ? w[0] : w[1], icon: !day && w[3] ? w[3] : w[2] };
+  return { text: LANG === 'pt-br' ? PT_WEATHER[code] || w[1] : LANG === 'it' ? w[0] : w[1], icon: !day && w[3] ? w[3] : w[2] };
 };
 let lastWeather = null;
 const WX = { query: null, lat: null, lon: null, name: '' };
@@ -774,7 +852,7 @@ async function loadWeather() {
   if (!S.weatherCity) { $('wx-title').textContent = t('weather'); wxMessage(t('wx_city')); return; }
   try {
     if (WX.query !== S.weatherCity) {
-      const g = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(S.weatherCity)}&count=1&language=${LANG}&format=json`)).json();
+      const g = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(S.weatherCity)}&count=1&language=${LANG === 'pt-br' ? 'pt' : LANG}&format=json`)).json();
       if (!g.results || !g.results.length) { wxMessage(t('wx_notfound', S.weatherCity)); return; }
       const r = g.results[0];
       Object.assign(WX, { query: S.weatherCity, lat: r.latitude, lon: r.longitude, name: r.name });
@@ -826,14 +904,18 @@ function updateMusic() {
   $('c-music').classList.toggle('idle', S.musicHideIdle && musicIdle());
   $('mu-title').textContent = MU.title || t('no_track');
   $('mu-state').textContent = MU.state === MI.PLAYBACK_PLAYING ? t('playing') : MU.state === MI.PLAYBACK_PAUSED ? t('paused') : '';
+  refreshMediaPanel();
   applyAccents();
   updateGroups();
 }
+function registerWallpaperMedia() {
 if (window.wallpaperRegisterMediaPropertiesListener) {
   window.wallpaperRegisterMediaPropertiesListener(e => {
-    MU.title = e.title || '';
-    $('mu-artist').textContent = e.artist || e.albumArtist || '';
-    $('mu-album').textContent = e.albumTitle || '';
+    const title = e.title || '', artist = e.artist || e.albumArtist || '', album = e.albumTitle || '';
+    if (MU.title !== title || MU.artist !== artist || MU.album !== album) resetMediaTrack();
+    Object.assign(MU, { title, artist, album });
+    $('mu-artist').textContent = MU.artist;
+    $('mu-album').textContent = MU.album;
     updateMusic();
   });
   window.wallpaperRegisterMediaThumbnailListener(e => {
@@ -843,21 +925,14 @@ if (window.wallpaperRegisterMediaPropertiesListener) {
     MU.colors = art ? e : null;
     applyAccents();
   });
-  window.wallpaperRegisterMediaPlaybackListener(e => { MU.state = e.state; MU.at = performance.now(); updateMusic(); });
+  window.wallpaperRegisterMediaPlaybackListener(e => { MU.pos = mediaPosition(); MU.state = e.state; MU.at = performance.now(); updateMusic(); });
   if (window.wallpaperRegisterMediaTimelineListener) {
-    window.wallpaperRegisterMediaTimelineListener(e => { MU.pos = e.position; MU.dur = e.duration; MU.at = performance.now(); });
+    window.wallpaperRegisterMediaTimelineListener(e => applyMediaTimeline(e.position, e.duration));
   }
 } else if (!DEMO) {
   $('mu-album').dataset.i18n = 'only_we';
 }
-function updateMusicProgress() {
-  if (!MU.dur) { $('mu-prog').style.width = '0'; $('mu-pos').textContent = ''; $('mu-dur').textContent = ''; return; }
-  const pos = Math.min(MU.dur, MU.pos + (MU.state === MI.PLAYBACK_PLAYING ? (performance.now() - MU.at) / 1000 : 0));
-  $('mu-prog').style.width = (pos / MU.dur * 100).toFixed(2) + '%';
-  $('mu-pos').textContent = mmss(pos);
-  $('mu-dur').textContent = mmss(MU.dur);
 }
-
 /* ---------- Colori ---------- */
 const toRgb = v => 'rgb(' + v.split(' ').map(c => Math.round(parseFloat(c) * 255)).join(',') + ')';
 function withAlpha(color, a) {
@@ -941,7 +1016,7 @@ function updateGroups() {
   $('top-ram-col').classList.toggle('off', S.topType === 'cpu');
   $('row-a').classList.toggle('off', !['c-weather', 'c-music'].some(shown));
   $('row-b').classList.toggle('off', !['c-disks', 'c-net'].some(shown));
-  $('row-c').classList.toggle('off', !['c-top', 'c-sys'].some(shown));
+  $('row-c').classList.toggle('off', !['c-top', 'c-lyrics', 'c-sys'].some(shown));
   autoFit();
   drawSpark();
 }
@@ -989,9 +1064,14 @@ window.wallpaperPropertyListener = {
     set('showname', 'showName'); set('customname', 'customName', v => (v || '').trim());
     set('showclock', 'clock'); set('clockstyle', 'clockStyle');
     set('showsensors', 'sensors'); set('fansactive', 'fansActive');
+    set('renamefans', 'renameFans'); setFanLabels(p);
     set('showdiskio', 'diskIO'); set('showdisktemp', 'diskTemp');
     set('toptype', 'topType'); set('topcount', 'topCount', Number);
     set('musichideidle', 'musicHideIdle'); set('musiccolors', 'musicColors');
+    set('mediapairing', 'mediaPairing', v => String(v || '').trim().toLowerCase());
+    set('musiccontrols', 'musicControls'); set('showlyrics', 'showLyrics'); set('lyricsoffset', 'lyricsOffset', Number);
+    set('lyricsbefore', 'lyricsBefore', Number); set('lyricsafter', 'lyricsAfter', Number);
+    set('pinghost', 'pingHost', v => String(v || '').trim());
     set('nightdim', 'night'); set('nightfrom', 'nightFrom', Number); set('nightto', 'nightTo', Number); set('nightlevel', 'nightLevel', Number);
     set('accentcolor', 'accent'); set('accentcolor2', 'accent2');
     set('snapgrid', 'snap'); set('autofit', 'autoFit');
@@ -1015,7 +1095,8 @@ window.wallpaperPropertyListener = {
       clearTimeout(cityTimer); cityTimer = setTimeout(loadWeather, 1200);
     }
     if (p.accentcolor || p.accentcolor2 || p.musiccolors) applyAccents();
-    if (p.musichideidle) updateMusic();
+    if (p.musichideidle || p.musiccontrols || p.showlyrics || p.lyricsoffset || p.lyricsbefore || p.lyricsafter || p.mediapairing || p.showmusic) updateMusic();
+    if (p.pinghost || p.showping || p.shownetwork || p.mediapairing) renderNetworkPing(last);
     tickGreeting(); tickDate(new Date()); updateNight();
     renderDisks(); renderTop(); if (last) renderSensors(last.hw);
     updateGroups();
@@ -1029,7 +1110,6 @@ window.wallpaperPropertyListener = {
 const LAYOUT_KEY = 'vsc-layout-v2';
 var layout = { pinned: false, fit: 1, w: {}, def: {} };
 try { Object.assign(layout, JSON.parse(localStorage.getItem(LAYOUT_KEY)) || {}); } catch (e) {}
-try { localStorage.removeItem('vsc-positions'); } catch (e) {}   // formato vecchio, non più valido
 const saveLayout = () => { try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch (e) {} };
 const draggables = () => document.querySelectorAll('[data-drag]');
 const keyOf = el => el.dataset.drag;
@@ -1140,7 +1220,7 @@ $('resetall').addEventListener('click', () => {
 
 /* ---------- Lingua scelta nel pannello ---------- */
 function setLanguage(v) {
-  LANG = v === 'it' || v === 'en' ? v : (/^it/i.test(navigator.language || '') ? 'it' : 'en');
+  LANG = Object.hasOwn(I18N, v) ? v : autoLanguage();
   applyI18n();
   select(sel);
   tickGreeting(); tickDate(new Date());
@@ -1184,10 +1264,15 @@ function demoWeather() {
   };
 }
 if (DEMO) {
-  MU.title = 'Starlight'; MU.state = MI.PLAYBACK_PLAYING; MU.pos = 83; MU.dur = 241; MU.at = performance.now();
+  S.showLyrics = true;
+  S.musicControls = true;
+  MU.title = 'Starlight'; MU.artist = 'Night Drive'; MU.album = 'Midnight Roads'; MU.state = MI.PLAYBACK_PLAYING; MU.pos = 83; MU.dur = 241; MU.hasPosition = true; MU.at = performance.now();
   $('mu-artist').textContent = 'Night Drive'; $('mu-album').textContent = 'Midnight Roads';
 }
 
+</script>
+<script src="media.js"></script>
+<script>
 /* ---------- Avvio ---------- */
 applyI18n();
 select(null);
@@ -1201,21 +1286,13 @@ setOnline(false);
 loadStats();
 setInterval(loadStats, 2000);
 loadWeather();
+initializeMedia();
+registerWallpaperMedia();
 updateMusic();
 requestAnimationFrame(frame);
 addEventListener('resize', () => { showRes(); autoFit(); drawSpark(); draggables().forEach(applyPos); });
 // il contenuto cambia altezza quando arrivano i dati: ricontrolla ogni tanto
 setInterval(autoFit, 5000);
-
-// in modalità dimostrativa le opzioni si possono passare nell'indirizzo, es. ?demo&theme=light&clockstyle=both
-if (DEMO) {
-  const props = {};
-  for (const [k, v] of new URLSearchParams(location.search)) {
-    if (k === 'demo') continue;
-    props[k] = { value: v === 'true' ? true : v === 'false' ? false : (v !== '' && !isNaN(v) ? Number(v) : v) };
-  }
-  if (Object.keys(props).length) window.wallpaperPropertyListener.applyUserProperties(props);
-}
 </script>
 </body>
 </html>
